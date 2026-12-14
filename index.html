@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magic Spell Generator</title>
+    <style>
+        #spell-area {
+            padding: 20px;
+            margin: 15px 0;
+            border: 2px solid #333;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Welcome to Magic Spell Generator!</h1>
+
+    <div id="spell-area">Generate your spell here</div>
+
+    <button id="generateButton" type="button">Generate Spell</button>
+
+    <ul id="ingredientsList">
+        <li>Dragon Scale</li>
+        <li>Phoenix Feather</li>
+        <li>Unicorn Horn</li>
+    </ul>
+
+    <button id="resetButton" type="button">Reset</button>
+
+    <script>
+        const spellArea = document.getElementById("spell-area");
+        const generateButton = document.getElementById("generateButton");
+        const ingredientsList = document.getElementById("ingredientsList");
+        const resetButton = document.getElementById("resetButton");
+        const colors = ['#FF5733', '#33FF57', '#3357FF', '#F333FF', '#33FFF5'];
+
+        let countdownTimer = null;
+
+        generateButton.addEventListener("click", () => {
+            // Clear any active countdown if the user clicks rapidly
+            clearInterval(countdownTimer);
+            generateButton.disabled = true;
+
+            let count = 3;
+            spellArea.textContent = count;
+
+            countdownTimer = setInterval(() => {
+                count--;
+
+                if (count > 0) {
+                    spellArea.textContent = count;
+                } else {
+                    clearInterval(countdownTimer);
+
+                    // Select random ingredient
+                    const items = ingredientsList.getElementsByTagName("li");
+                    const randomIngredientIndex = Math.floor(Math.random() * items.length);
+                    const chosenIngredient = items[randomIngredientIndex].textContent.trim();
+
+                    // Select random color and apply via style property
+                    const randomColorIndex = Math.floor(Math.random() * colors.length);
+                    spellArea.style.backgroundColor = colors[randomColorIndex];
+
+                    // Display the spell
+                    spellArea.textContent = `Spell cast using: ${chosenIngredient}!`;
+                    generateButton.disabled = false;
+                }
+            }, 1000);
+        });
+
+        resetButton.addEventListener("click", () => {
+            clearInterval(countdownTimer);
+            generateButton.disabled = false;
+            spellArea.textContent = "Generate your spell here";
+            spellArea.style.backgroundColor = "";
+        });
+    </script>
+
+</body>
+</html>
